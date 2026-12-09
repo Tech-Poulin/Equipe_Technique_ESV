@@ -595,7 +595,7 @@
 
     .service-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
       gap: 16px;
     }
 
@@ -773,6 +773,24 @@
       margin-bottom: 0;
       color: #b3bdca;
       font-size: 12px;
+    }
+
+    .event-card {
+      min-height: 330px;
+    }
+
+    .event-date {
+      margin-bottom: 8px;
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .event-card .text-link {
+      position: relative;
+      z-index: 1;
     }
 
     .training-panel {
@@ -1123,8 +1141,9 @@
 
       .main-nav {
         width: 100%;
-        justify-content: space-between;
-        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 14px;
         padding: 3px 0 5px;
       }
 
