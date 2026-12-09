@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a10">
+  <meta name="description" content="Les projets et événements de l'équipe technique ESV.">
+  <title>Nos projets — Équipe technique ESV</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Passer au contenu</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Équipe technique ESV, accueil">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span><span class="brand-name">ESV / TECHNIQUE</span><span class="brand-caption">ÉQUIPE DE SCÈNE</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="equipe.html">L'équipe</a>
+        <a href="projets.html" aria-current="page">Projets</a>
+        <a href="formation.html">Formation</a>
+        <a class="nav-contact" href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenu">
+    <section class="page-hero">
+      <div class="section-inner">
+        <p class="section-kicker">DANS LES COULISSES / 02</p>
+        <h1 class="page-title">Nos projets.<br><span>Nos moments forts.</span></h1>
+        <p class="page-lead">Chaque événement est une nouvelle occasion de travailler ensemble, de relever un défi technique et de faire vivre la scène.</p>
+      </div>
+    </section>
+    <section class="section page-content">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div><p class="section-kicker">SUR LE TERRAIN</p><h2>De la préparation<br><span>au dernier rappel.</span></h2></div>
+          <p class="section-intro">Voici les types de projets auxquels l'équipe technique peut contribuer à l'école.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="project-meta">Quand le rideau se lève</span>
+            <h3>Spectacles scolaires</h3>
+            <p>Installation du matériel, sonorisation des artistes et création d'ambiances lumineuses pour les représentations.</p>
+          </article>
+          <article class="project-card">
+            <div class="project-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="project-meta">Toute l'école en action</span>
+            <h3>Événements scolaires</h3>
+            <p>Préparation et gestion du matériel technique pendant les rassemblements et activités de l'école.</p>
+          </article>
+          <article class="project-card">
+            <div class="project-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="project-meta">Imaginer autrement</span>
+            <h3>Projets spéciaux</h3>
+            <p>Réalisation d'idées techniques avec les élèves et les responsables, du premier plan au résultat final.</p>
+          </article>
+        </div>
+        <div class="page-callout">Un projet réussi commence bien avant l'ouverture des portes : <strong>préparer, tester et communiquer</strong>, c'est déjà faire partie du spectacle.</div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><span class="footer-brand">ESV ✦ ÉQUIPE TECHNIQUE</span><p class="footer-note">Son · Éclairage · Scène<br>© <span id="annee"></span> École secondaire Veilleux</p></div></footer>
+  <script>document.getElementById("annee").textContent = new Date().getFullYear();</script>
+</body>
+</html>

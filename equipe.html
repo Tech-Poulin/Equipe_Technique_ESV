@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a10">
+  <meta name="description" content="Découvre l'équipe technique de scène de l'École secondaire Veilleux.">
+  <title>Notre équipe — Équipe technique ESV</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Passer au contenu</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Équipe technique ESV, accueil">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span><span class="brand-name">ESV / TECHNIQUE</span><span class="brand-caption">ÉQUIPE DE SCÈNE</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="equipe.html" aria-current="page">L'équipe</a>
+        <a href="projets.html">Projets</a>
+        <a href="formation.html">Formation</a>
+        <a class="nav-contact" href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenu">
+    <section class="page-hero">
+      <div class="section-inner">
+        <p class="section-kicker">DANS LES COULISSES / 01</p>
+        <h1 class="page-title">Une équipe.<br><span>Une passion.</span></h1>
+        <p class="page-lead">Nous sommes des élèves passionnés par la technique de scène. Ensemble, on prépare et fait fonctionner les spectacles de l'École secondaire Veilleux.</p>
+      </div>
+    </section>
+    <section class="section page-content">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div><p class="section-kicker">NOS SPÉCIALITÉS</p><h2>Chacun son rôle.<br><span>Un seul spectacle.</span></h2></div>
+          <p class="section-intro">On se répartit les tâches, on s'entraide et on apprend à chaque événement.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="card-top"><span class="service-icon" aria-hidden="true">〰</span><span class="card-number">01 — AUDIO</span></div>
+            <h3>Sonorisation</h3>
+            <p>Installation des micros, instruments, consoles et systèmes de son. On vérifie les niveaux pour que chaque voix et chaque note s'entende clairement.</p>
+          </article>
+          <article class="service-card">
+            <div class="card-top"><span class="service-icon" aria-hidden="true">✳</span><span class="card-number">02 — LUMIÈRE</span></div>
+            <h3>Éclairage</h3>
+            <p>Choix des couleurs et création d'ambiances lumineuses. On contrôle les projecteurs pour accompagner chaque moment sur scène.</p>
+          </article>
+          <article class="service-card">
+            <div class="card-top"><span class="service-icon" aria-hidden="true">▤</span><span class="card-number">03 — SCÈNE</span></div>
+            <h3>Technique de scène</h3>
+            <p>Préparation du matériel, organisation de la scène et coordination des changements pendant les spectacles.</p>
+          </article>
+        </div>
+        <div class="page-callout"><strong>La clé :</strong> communiquer, s'entraider et rester attentifs avant comme pendant le spectacle.</div>
+        <p class="section-intro page-next-link">Envie de voir ce qu'on prépare ? <a class="text-link" href="projets.html">Découvre nos projets ↗</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><span class="footer-brand">ESV ✦ ÉQUIPE TECHNIQUE</span><p class="footer-note">Son · Éclairage · Scène<br>© <span id="annee"></span> École secondaire Veilleux</p></div></footer>
+  <script>document.getElementById("annee").textContent = new Date().getFullYear();</script>
+</body>
+</html>
