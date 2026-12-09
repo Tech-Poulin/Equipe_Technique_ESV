@@ -1,465 +1,1355 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a10">
+  <meta name="description" content="Découvre l'équipe technique de scène de l'École secondaire Veilleux : son, éclairage et coulisses.">
+  <title>Équipe technique ESV — Dans les coulisses</title>
 
-<title>Équipe technique ESV</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --fond: #080a10;
+      --surface: #111722;
+      --surface-claire: #171f2d;
+      --vert: #d7ff45;
+      --cyan: #66e4db;
+      --blanc: #f7f8fb;
+      --gris: #a4adbb;
+      --bordure: rgba(220, 232, 255, .12);
+      --largeur: 1160px;
+    }
 
-<style>
-:root {
-  --fond: #080b12;
-  --surface: #121a27;
-  --vert: #d5ff43;
-  --cyan: #61e6dc;
-  --texte: #f4f6fa;
-  --gris: #a2adbd;
-}
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
 
-html {
-  scroll-behavior: smooth;
-}
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 50% -20%, rgba(86, 103, 146, .15), transparent 55%),
+        var(--fond);
+      color: var(--blanc);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
 
-body {
-  background: var(--fond);
-  color: var(--texte);
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
-}
+    a {
+      color: inherit;
+    }
 
-header {
-  background: #101722;
-  padding: 20px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #303b4b;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
+    a:focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 5px;
+    }
 
-.logo {
-  font-size: 22px;
-  font-weight: bold;
-  color: var(--vert);
-}
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 12px;
+      left: 12px;
+      padding: 10px 16px;
+      transform: translateY(-160%);
+      border-radius: 8px;
+      background: var(--vert);
+      color: var(--fond);
+      font-weight: 800;
+    }
 
-.logo small {
-  display: block;
-  color: var(--gris);
-  font-size: 10px;
-  letter-spacing: 2px;
-}
+    .skip-link:focus {
+      transform: translateY(0);
+    }
 
-nav {
-  display: flex;
-  gap: 20px;
-}
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid var(--bordure);
+      background: rgba(8, 10, 16, .82);
+      backdrop-filter: blur(18px);
+    }
 
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-}
+    .header-inner,
+    .section-inner,
+    .hero-inner,
+    .footer-inner {
+      width: min(var(--largeur), calc(100% - 48px));
+      margin-inline: auto;
+    }
 
-nav a:hover {
-  color: var(--vert);
-}
+    .header-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
 
-.hero {
-  min-height: 80vh;
-  padding: 100px 8%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background:
-    radial-gradient(circle at 80% 30%,
-    #26384c 0%, transparent 40%);
-}
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--blanc);
+      text-decoration: none;
+    }
 
-.hero p {
-  color: var(--vert);
-  letter-spacing: 3px;
-  font-size: 12px;
-  margin-bottom: 20px;
-}
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid rgba(215, 255, 69, .42);
+      border-radius: 13px;
+      background: linear-gradient(145deg, rgba(215, 255, 69, .16), rgba(215, 255, 69, .02));
+      color: var(--vert);
+      font-size: 22px;
+      box-shadow: 0 0 30px rgba(215, 255, 69, .08);
+    }
 
-h1 {
-  font-size: clamp(40px, 7vw, 85px);
-  line-height: 1.1;
-  max-width: 900px;
-}
+    .brand-name {
+      display: block;
+      font-size: 14px;
+      font-weight: 850;
+      letter-spacing: .13em;
+      line-height: 1.2;
+    }
 
-h1 span {
-  color: var(--vert);
-}
+    .brand-caption {
+      display: block;
+      margin-top: 5px;
+      color: var(--gris);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .2em;
+    }
 
-.hero-description {
-  color: var(--gris);
-  max-width: 600px;
-  margin-top: 25px;
-  font-size: 18px;
-}
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2.5vw, 32px);
+    }
 
-.button {
-  display: inline-block;
-  margin-top: 30px;
-  padding: 15px 25px;
-  background: var(--vert);
-  color: #10140a;
-  font-weight: bold;
-  text-decoration: none;
-  width: fit-content;
-}
+    .main-nav a {
+      color: #d4d8e0;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
 
-.button:hover {
-  background: white;
-}
+    .main-nav a:hover {
+      color: var(--vert);
+    }
 
-section {
-  padding: 90px 8%;
-  border-top: 1px solid #263140;
-}
+    .main-nav .nav-contact {
+      padding: 10px 15px;
+      border: 1px solid var(--bordure);
+      border-radius: 999px;
+    }
 
-.section-label {
-  color: var(--vert);
-  font-size: 12px;
-  letter-spacing: 3px;
-  margin-bottom: 15px;
-}
+    .hero {
+      position: relative;
+      min-height: min(790px, calc(100svh - 78px));
+      display: grid;
+      align-items: center;
+      isolation: isolate;
+      overflow: hidden;
+      border-bottom: 1px solid var(--bordure);
+      background:
+        radial-gradient(ellipse at 79% 49%, rgba(49, 94, 103, .14), transparent 34%),
+        radial-gradient(ellipse at 16% 18%, rgba(122, 94, 52, .12), transparent 36%);
+    }
 
-h2 {
-  font-size: clamp(30px, 5vw, 55px);
-  margin-bottom: 25px;
-}
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 72px 72px;
+      content: "";
+      mask-image: linear-gradient(to bottom, black, transparent 88%);
+    }
 
-.description {
-  color: var(--gris);
-  max-width: 700px;
-  margin-bottom: 35px;
-}
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr);
+      align-items: center;
+      gap: 24px;
+      padding-block: 74px 96px;
+    }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
 
-.card {
-  background: var(--surface);
-  border: 1px solid #303b4b;
-  padding: 30px;
-  transition: 0.3s;
-}
+    .eyebrow,
+    .section-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 21px;
+      color: var(--vert);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
 
-.card:hover {
-  transform: translateY(-5px);
-  border-color: var(--vert);
-}
+    .live-dot {
+      width: 8px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--vert);
+      box-shadow: 0 0 14px var(--vert);
+    }
 
-.card .icon {
-  font-size: 40px;
-  margin-bottom: 20px;
-}
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
 
-.card h3 {
-  font-size: 22px;
-  margin-bottom: 12px;
-}
+    h1 {
+      max-width: 720px;
+      margin-bottom: 24px;
+      font-size: clamp(52px, 7.4vw, 100px);
+      font-weight: 850;
+      letter-spacing: -.075em;
+      line-height: .96;
+    }
 
-.card p {
-  color: var(--gris);
-  font-size: 14px;
-}
+    h1 span {
+      display: block;
+      color: var(--vert);
+    }
 
-.project {
-  background: var(--surface);
-  padding: 25px;
-  margin-bottom: 15px;
-  border-left: 3px solid var(--cyan);
-}
+    .hero-description {
+      max-width: 520px;
+      margin-bottom: 30px;
+      color: #bac2ce;
+      font-size: clamp(16px, 1.7vw, 19px);
+    }
 
-.project h3 {
-  color: var(--cyan);
-  margin-bottom: 8px;
-}
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 19px;
+    }
 
-.project p {
-  color: var(--gris);
-}
+    .button {
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 0 21px;
+      border: 1px solid var(--vert);
+      border-radius: 10px;
+      background: var(--vert);
+      color: #11150a;
+      font-size: 13px;
+      font-weight: 850;
+      text-decoration: none;
+      box-shadow: 0 8px 34px rgba(215, 255, 69, .12);
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
 
-.quote {
-  text-align: center;
-  background: #101722;
-}
+    .button:hover {
+      transform: translateY(-3px);
+      background: #e4ff80;
+      box-shadow: 0 12px 40px rgba(215, 255, 69, .24);
+    }
 
-.quote h2 {
-  font-size: clamp(25px, 5vw, 50px);
-}
+    .button-arrow {
+      font-size: 18px;
+      line-height: 1;
+    }
 
-.quote span {
-  color: var(--vert);
-}
+    .hero-note {
+      color: #909aa9;
+      font-size: 11px;
+      letter-spacing: .04em;
+    }
 
-.contact-box {
-  background: var(--surface);
-  border: 1px solid #303b4b;
-  padding: 35px;
-  max-width: 650px;
-}
+    .stage {
+      position: relative;
+      min-height: 470px;
+      display: grid;
+      place-items: center;
+      perspective: 900px;
+    }
 
-footer {
-  padding: 30px 8%;
-  text-align: center;
-  color: var(--gris);
-  font-size: 12px;
-  border-top: 1px solid #263140;
-}
+    .stage-glow {
+      position: absolute;
+      width: 72%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(98, 228, 219, .2), rgba(98, 228, 219, .035) 44%, transparent 70%);
+      filter: blur(8px);
+    }
 
-footer strong {
-  color: var(--vert);
-}
+    .stage-beam {
+      position: absolute;
+      top: 1%;
+      left: 49%;
+      width: 2px;
+      height: 82%;
+      transform-origin: 50% 0;
+      background: linear-gradient(to bottom, rgba(215,255,69,.85), rgba(215,255,69,.12) 60%, transparent);
+      filter: drop-shadow(0 0 15px rgba(215,255,69,.5));
+      opacity: .65;
+      animation: beam-sway 7s ease-in-out infinite alternate;
+    }
 
-@media (max-width: 750px) {
-  header {
-    flex-direction: column;
-    gap: 15px;
-  }
+    .stage-beam.beam-cyan {
+      left: 63%;
+      height: 75%;
+      transform: rotate(22deg);
+      background: linear-gradient(to bottom, rgba(102,228,219,.75), rgba(102,228,219,.08) 68%, transparent);
+      filter: drop-shadow(0 0 15px rgba(102,228,219,.4));
+      animation-delay: -3s;
+    }
 
-  nav {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-  }
+    .stage-beam.beam-violet {
+      left: 34%;
+      height: 72%;
+      transform: rotate(-24deg);
+      background: linear-gradient(to bottom, rgba(160,129,255,.72), rgba(160,129,255,.08) 68%, transparent);
+      filter: drop-shadow(0 0 15px rgba(160,129,255,.4));
+      animation-delay: -5s;
+    }
 
-  nav a {
-    font-size: 12px;
-  }
+    .stage-frame {
+      position: relative;
+      width: min(100%, 470px);
+      height: 340px;
+      overflow: hidden;
+      transform: rotateY(-8deg) rotateX(3deg);
+      border: 1px solid rgba(221, 231, 255, .18);
+      border-radius: 22px;
+      background:
+        linear-gradient(180deg, rgba(10,14,22,.12), rgba(8,10,16,.85)),
+        radial-gradient(ellipse at 50% 5%, rgba(215,255,69,.24), transparent 34%),
+        linear-gradient(135deg, #263846, #141a29 52%, #201c31);
+      box-shadow: 0 35px 100px rgba(0,0,0,.58), inset 0 0 50px rgba(255,255,255,.035);
+    }
 
-  .hero {
-    padding: 75px 6%;
-  }
+    .stage-frame::before {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 27%, rgba(215,255,69,.13) 27.3%, transparent 49%),
+        linear-gradient(65deg, transparent 45%, rgba(102,228,219,.12) 45.3%, transparent 67%);
+      content: "";
+    }
 
-  section {
-    padding: 65px 6%;
-  }
+    .stage-topline {
+      position: absolute;
+      z-index: 2;
+      top: 18px;
+      right: 20px;
+      left: 20px;
+      display: flex;
+      justify-content: space-between;
+      color: rgba(245,248,255,.65);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .16em;
+    }
 
-  .cards {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
+    .stage-topline span:last-child {
+      color: var(--vert);
+    }
+
+    .stage-spot {
+      position: absolute;
+      top: 73px;
+      left: 50%;
+      width: 100px;
+      aspect-ratio: 1;
+      transform: translateX(-50%);
+      border: 1px solid rgba(215,255,69,.65);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,220,.95) 0 3%, rgba(215,255,69,.45) 8%, rgba(215,255,69,.12) 38%, transparent 68%);
+      box-shadow: 0 0 70px rgba(215,255,69,.22);
+    }
+
+    .stage-platform {
+      position: absolute;
+      right: 9%;
+      bottom: 39px;
+      left: 9%;
+      height: 114px;
+      transform: rotateX(58deg);
+      border: 1px solid rgba(215,255,69,.38);
+      background: linear-gradient(180deg, rgba(215,255,69,.1), rgba(215,255,69,.015));
+      box-shadow: 0 0 50px rgba(215,255,69,.09);
+    }
+
+    .stage-platform::before,
+    .stage-platform::after {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      left: 0;
+      height: 1px;
+      background: rgba(215,255,69,.2);
+      content: "";
+    }
+
+    .stage-platform::after {
+      top: 25%;
+    }
+
+    .stage-figure {
+      position: absolute;
+      z-index: 1;
+      bottom: 82px;
+      left: 50%;
+      width: 22px;
+      height: 75px;
+      transform: translateX(-50%);
+      border-radius: 15px 15px 5px 5px;
+      background: linear-gradient(180deg, #d7ff45, #9fbf39);
+      box-shadow: 0 0 25px rgba(215,255,69,.45);
+    }
+
+    .stage-figure::before {
+      position: absolute;
+      top: -19px;
+      left: 3px;
+      width: 16px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #f2ffc4;
+      content: "";
+    }
+
+    .stage-caption {
+      position: absolute;
+      z-index: 2;
+      right: 22px;
+      bottom: 19px;
+      left: 22px;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+    }
+
+    .stage-caption strong {
+      display: block;
+      font-size: 20px;
+      letter-spacing: -.04em;
+    }
+
+    .stage-caption small {
+      color: #aeb8c7;
+      font-size: 9px;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .sound-bars {
+      height: 30px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .sound-bars i {
+      width: 3px;
+      height: 35%;
+      border-radius: 5px;
+      background: var(--vert);
+      animation: equalize .8s ease-in-out infinite alternate;
+    }
+
+    .sound-bars i:nth-child(3n) { animation-delay: -.6s; }
+    .sound-bars i:nth-child(3n + 1) { animation-delay: -.3s; }
+    .sound-bars i:nth-child(4n) { height: 75%; }
+
+    .floating-tag {
+      position: absolute;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 13px;
+      border: 1px solid rgba(226,235,255,.15);
+      border-radius: 10px;
+      background: rgba(17,23,34,.82);
+      box-shadow: 0 12px 35px rgba(0,0,0,.25);
+      color: #dce1ea;
+      font-size: 10px;
+      font-weight: 750;
+      backdrop-filter: blur(12px);
+    }
+
+    .floating-tag span {
+      color: var(--cyan);
+      font-size: 16px;
+    }
+
+    .tag-one { top: 19%; right: 0; }
+    .tag-two { bottom: 14%; left: 0; }
+
+    .scroll-cue {
+      position: absolute;
+      right: max(24px, calc((100% - var(--largeur)) / 2));
+      bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #778191;
+      font-size: 9px;
+      font-weight: 750;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .scroll-cue::before {
+      width: 30px;
+      height: 1px;
+      background: var(--vert);
+      content: "";
+    }
+
+    .signal-strip {
+      border-bottom: 1px solid var(--bordure);
+      background: #0c1018;
+    }
+
+    .signal-inner {
+      width: min(var(--largeur), calc(100% - 48px));
+      min-height: 76px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 28px;
+      margin-inline: auto;
+    }
+
+    .signal-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #bec5d0;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .signal-item span {
+      color: var(--vert);
+      font-size: 15px;
+    }
+
+    .section {
+      padding-block: clamp(76px, 10vw, 132px);
+    }
+
+    .section-kicker {
+      margin-bottom: 14px;
+      color: var(--cyan);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 42px;
+    }
+
+    h2 {
+      max-width: 720px;
+      margin-bottom: 0;
+      font-size: clamp(36px, 5.2vw, 66px);
+      font-weight: 820;
+      letter-spacing: -.065em;
+      line-height: 1.03;
+    }
+
+    h2 span {
+      color: var(--vert);
+    }
+
+    .section-intro {
+      max-width: 380px;
+      margin-bottom: 3px;
+      color: var(--gris);
+      font-size: 14px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .service-card {
+      position: relative;
+      min-height: 275px;
+      overflow: hidden;
+      padding: 28px;
+      border: 1px solid var(--bordure);
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(215,255,69,.48);
+      background: linear-gradient(145deg, rgba(215,255,69,.075), rgba(255,255,255,.015));
+    }
+
+    .service-card::after {
+      position: absolute;
+      right: -40px;
+      bottom: -70px;
+      width: 190px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 50%;
+      box-shadow: 0 0 0 20px rgba(255,255,255,.018), 0 0 0 42px rgba(255,255,255,.012);
+      content: "";
+      pointer-events: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      margin-bottom: 45px;
+    }
+
+    .service-icon {
+      width: 52px;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(102,228,219,.28);
+      border-radius: 15px;
+      background: rgba(102,228,219,.08);
+      color: var(--cyan);
+      font-size: 24px;
+    }
+
+    .card-number {
+      color: #798394;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .16em;
+    }
+
+    .service-card h3 {
+      margin-bottom: 9px;
+      font-size: 21px;
+      letter-spacing: -.03em;
+    }
+
+    .service-card p {
+      max-width: 300px;
+      margin-bottom: 0;
+      color: var(--gris);
+      font-size: 13px;
+    }
+
+    .projects-section {
+      position: relative;
+      overflow: hidden;
+      border-block: 1px solid var(--bordure);
+      background:
+        radial-gradient(ellipse at 82% 50%, rgba(91,74,134,.13), transparent 42%),
+        #0c1018;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 14px;
+    }
+
+    .project-card {
+      position: relative;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      overflow: hidden;
+      padding: 25px;
+      border: 1px solid var(--bordure);
+      border-radius: 15px;
+      background: var(--surface);
+      isolation: isolate;
+    }
+
+    .project-card::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background:
+        linear-gradient(180deg, transparent 15%, rgba(8,10,16,.92) 100%),
+        radial-gradient(ellipse at 50% 10%, rgba(215,255,69,.3), transparent 35%),
+        linear-gradient(135deg, #283a3e, #1a2030 55%, #30233b);
+      transition: transform .5s ease;
+      content: "";
+    }
+
+    .project-card:nth-child(2)::before {
+      background:
+        linear-gradient(180deg, transparent 15%, rgba(8,10,16,.94) 100%),
+        radial-gradient(ellipse at 72% 24%, rgba(102,228,219,.3), transparent 32%),
+        linear-gradient(135deg, #1d3440, #18212e 55%, #1c3040);
+    }
+
+    .project-card:nth-child(3)::before {
+      background:
+        linear-gradient(180deg, transparent 15%, rgba(8,10,16,.94) 100%),
+        radial-gradient(ellipse at 30% 20%, rgba(164,129,255,.32), transparent 34%),
+        linear-gradient(135deg, #302a42, #191c2b 55%, #34263d);
+    }
+
+    .project-card:hover::before {
+      transform: scale(1.06);
+    }
+
+    .project-visual {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 65%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      opacity: .76;
+      pointer-events: none;
+    }
+
+    .project-visual i {
+      width: 5px;
+      height: 38%;
+      border-radius: 8px;
+      background: linear-gradient(var(--vert), transparent);
+      filter: drop-shadow(0 0 10px rgba(215,255,69,.4));
+      transform: rotate(19deg);
+    }
+
+    .project-visual i:nth-child(2) { height: 65%; transform: rotate(-13deg); }
+    .project-visual i:nth-child(3) { height: 82%; background: linear-gradient(var(--cyan), transparent); }
+    .project-visual i:nth-child(4) { height: 54%; transform: rotate(12deg); }
+    .project-visual i:nth-child(5) { height: 72%; background: linear-gradient(#a481ff, transparent); transform: rotate(-18deg); }
+
+    .project-meta {
+      margin-bottom: 12px;
+      color: var(--vert);
+      font-size: 9px;
+      font-weight: 850;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .project-card h3 {
+      margin-bottom: 8px;
+      font-size: 23px;
+      letter-spacing: -.04em;
+    }
+
+    .project-card p {
+      max-width: 330px;
+      margin-bottom: 0;
+      color: #b3bdca;
+      font-size: 12px;
+    }
+
+    .training-panel {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: clamp(35px, 8vw, 105px);
+      padding: clamp(28px, 5vw, 62px);
+      border: 1px solid var(--bordure);
+      border-radius: 20px;
+      background:
+        radial-gradient(ellipse at 5% 0%, rgba(215,255,69,.08), transparent 40%),
+        linear-gradient(145deg, #131a25, #0d1119);
+    }
+
+    .training-copy h2 {
+      margin-bottom: 20px;
+      font-size: clamp(37px, 4.7vw, 58px);
+    }
+
+    .training-copy p {
+      max-width: 430px;
+      color: var(--gris);
+      font-size: 14px;
+    }
+
+    .training-list {
+      display: grid;
+      align-content: center;
+      gap: 0;
+    }
+
+    .training-step {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--bordure);
+    }
+
+    .training-step:last-child {
+      border-bottom: 0;
+    }
+
+    .step-number {
+      color: var(--vert);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .1em;
+    }
+
+    .training-step h3 {
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    .training-step p {
+      margin-bottom: 0;
+      color: var(--gris);
+      font-size: 12px;
+    }
+
+    .quote-section {
+      padding-block: 24px 100px;
+    }
+
+    .quote-card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(38px, 8vw, 92px) 25px;
+      border: 1px solid rgba(215,255,69,.2);
+      border-radius: 20px;
+      background:
+        radial-gradient(ellipse at 50% 115%, rgba(215,255,69,.13), transparent 50%),
+        linear-gradient(135deg, #151b26, #0e121a);
+      text-align: center;
+    }
+
+    .quote-mark {
+      display: block;
+      height: 42px;
+      color: var(--vert);
+      font-family: Georgia, serif;
+      font-size: 76px;
+      line-height: .9;
+    }
+
+    .quote-card blockquote {
+      max-width: 820px;
+      margin: 24px auto 0;
+      font-size: clamp(28px, 5vw, 56px);
+      font-weight: 800;
+      letter-spacing: -.06em;
+      line-height: 1.1;
+    }
+
+    .quote-card blockquote span {
+      color: var(--vert);
+    }
+
+    .contact-section {
+      padding-top: 0;
+    }
+
+    .contact-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 35px;
+      overflow: hidden;
+      padding: clamp(30px, 6vw, 65px);
+      border: 1px solid rgba(102,228,219,.2);
+      border-radius: 20px;
+      background:
+        radial-gradient(ellipse at 96% 0%, rgba(102,228,219,.17), transparent 45%),
+        linear-gradient(115deg, #142027, #10151f 58%, #131b28);
+    }
+
+    .contact-card::after {
+      position: absolute;
+      top: -120px;
+      right: 13%;
+      width: 280px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(102,228,219,.14);
+      border-radius: 50%;
+      box-shadow: 0 0 0 24px rgba(102,228,219,.025), 0 0 0 50px rgba(102,228,219,.02);
+      content: "";
+      pointer-events: none;
+    }
+
+    .contact-copy,
+    .contact-action {
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-copy h2 {
+      margin-bottom: 14px;
+      font-size: clamp(34px, 4.8vw, 57px);
+    }
+
+    .contact-copy p {
+      max-width: 540px;
+      margin-bottom: 0;
+      color: var(--gris);
+      font-size: 14px;
+    }
+
+    .contact-action .button {
+      white-space: nowrap;
+    }
+
+    .site-footer {
+      padding-block: 28px;
+      border-top: 1px solid var(--bordure);
+      color: var(--gris);
+      font-size: 11px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      color: var(--blanc);
+      font-weight: 850;
+      letter-spacing: .11em;
+    }
+
+    .footer-note {
+      margin: 0;
+      text-align: right;
+    }
+
+    @keyframes beam-sway {
+      from { transform: rotate(-12deg); opacity: .35; }
+      to { transform: rotate(12deg); opacity: .8; }
+    }
+
+    @keyframes equalize {
+      from { height: 20%; }
+      to { height: 95%; }
+    }
+
+    @media (max-width: 850px) {
+      .hero-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+      }
+
+      .stage {
+        min-height: 390px;
+      }
+
+      .stage-frame {
+        height: 290px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .project-card:first-child {
+        grid-column: 1 / -1;
+        min-height: 260px;
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .header-inner,
+      .section-inner,
+      .hero-inner,
+      .footer-inner,
+      .signal-inner {
+        width: min(100% - 36px, var(--largeur));
+      }
+
+      .header-inner {
+        min-height: 70px;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-block: 12px;
+      }
+
+      .brand-mark {
+        width: 38px;
+      }
+
+      .brand-name {
+        font-size: 12px;
+      }
+
+      .main-nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 3px 0 5px;
+      }
+
+      .main-nav a {
+        font-size: 10px;
+      }
+
+      .main-nav .nav-contact {
+        padding: 7px 10px;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        padding-block: 76px 75px;
+      }
+
+      h1 {
+        font-size: clamp(54px, 15vw, 82px);
+      }
+
+      .stage {
+        min-height: 330px;
+        margin-top: 24px;
+      }
+
+      .stage-frame {
+        width: min(88%, 420px);
+        height: 270px;
+        transform: none;
+      }
+
+      .tag-one { right: 1%; }
+      .tag-two { left: 0; }
+      .scroll-cue { display: none; }
+
+      .signal-inner {
+        justify-content: flex-start;
+        gap: 13px 22px;
+        padding-block: 18px;
+      }
+
+      .signal-item {
+        font-size: 9px;
+      }
+
+      .section {
+        padding-block: 78px;
+      }
+
+      .section-heading {
+        margin-bottom: 30px;
+      }
+
+      .service-grid,
+      .project-grid,
+      .training-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        min-height: 235px;
+      }
+
+      .card-top {
+        margin-bottom: 31px;
+      }
+
+      .project-card,
+      .project-card:first-child {
+        min-height: 260px;
+        grid-column: auto;
+      }
+
+      .training-panel {
+        gap: 24px;
+        padding: 27px 22px;
+      }
+
+      .quote-section {
+        padding-block: 0 78px;
+      }
+
+      .contact-section {
+        padding-top: 0;
+      }
+
+      .contact-card {
+        align-items: start;
+        flex-direction: column;
+        gap: 25px;
+        padding: 32px 24px;
+      }
+
+      .footer-inner {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .footer-note {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <a class="skip-link" href="#contenu">Passer au contenu</a>
 
-<header>
-  <div class="logo">
-    ESV ✦
-    <small>ÉQUIPE TECHNIQUE DE SCÈNE</small>
-  </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#accueil" aria-label="Équipe technique ESV, accueil">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>
+          <span class="brand-name">ESV / TECHNIQUE</span>
+          <span class="brand-caption">ÉQUIPE DE SCÈNE</span>
+        </span>
+      </a>
 
-  <nav>
-    <a href="#accueil">Accueil</a>
-    <a href="#equipe">L'équipe</a>
-    <a href="#projets">Projets</a>
-    <a href="#formation">Formation</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a>
+        <a href="#equipe">L'équipe</a>
+        <a href="#projets">Projets</a>
+        <a href="#formation">Formation</a>
+        <a class="nav-contact" href="#contact">Nous joindre <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
 
-<main>
+  <main id="contenu">
+    <section class="hero" id="accueil">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Dans les coulisses de l'ESV</p>
+          <h1>La magie se passe <span>en coulisses.</span></h1>
+          <p class="hero-description">
+            Le son qui fait vibrer. La lumière qui transforme.
+            Une équipe d'élèves qui donne vie à chaque spectacle.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#equipe">Découvrir l'équipe <span class="button-arrow" aria-hidden="true">↘</span></a>
+            <span class="hero-note">École secondaire Veilleux</span>
+          </div>
+        </div>
 
-<section class="hero" id="accueil">
-  <p>◆ DANS LES COULISSES DE L'ESV</p>
+        <div class="stage" aria-hidden="true">
+          <div class="stage-glow"></div>
+          <div class="stage-beam"></div>
+          <div class="stage-beam beam-cyan"></div>
+          <div class="stage-beam beam-violet"></div>
+          <div class="floating-tag tag-one"><span>✳</span> LUMIÈRE EN SCÈNE</div>
+          <div class="floating-tag tag-two"><span>〰</span> LE SON PREND VIE</div>
+          <div class="stage-frame">
+            <div class="stage-topline"><span>ESV / RÉGIE</span><span>● EN SCÈNE</span></div>
+            <div class="stage-spot"></div>
+            <div class="stage-platform"></div>
+            <div class="stage-figure"></div>
+            <div class="stage-caption">
+              <div><small>Tout commence ici</small><strong>Le spectacle.</strong></div>
+              <div class="sound-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">Explorer la scène</div>
+    </section>
 
-  <h1>
-    La scène se voit.<br>
-    <span>La technique se ressent.</span>
-  </h1>
-
-  <div class="hero-description">
-    Derrière chaque spectacle, une équipe fait vibrer
-    le son, la lumière et toute la scène.
-  </div>
-
-  <a class="button" href="#equipe">
-    Découvrir notre équipe →
-  </a>
-</section>
-
-<section id="equipe">
-  <div class="section-label">01 / QUI SOMMES-NOUS ?</div>
-
-  <h2>Une équipe.<br>Une passion.</h2>
-
-  <p class="description">
-    Nous sommes l'équipe technique de scène de l'École
-    secondaire Veilleux. Nous préparons les installations,
-    réglons les équipements et accompagnons les artistes
-    pour faire vivre des spectacles mémorables.
-  </p>
-
-  <div class="cards">
-
-    <div class="card">
-      <div class="icon">〰</div>
-      <h3>Sonorisation</h3>
-      <p>
-        Micros, consoles, câbles, amplificateurs
-        et mixage audio.
-      </p>
+    <div class="signal-strip" aria-label="Spécialités de l'équipe">
+      <div class="signal-inner">
+        <span class="signal-item"><span aria-hidden="true">✳</span> Sonorisation</span>
+        <span class="signal-item"><span aria-hidden="true">✦</span> Éclairage</span>
+        <span class="signal-item"><span aria-hidden="true">▰</span> Technique de scène</span>
+        <span class="signal-item"><span aria-hidden="true">↗</span> Esprit d'équipe</span>
+      </div>
     </div>
 
-    <div class="card">
-      <div class="icon">✳</div>
-      <h3>Éclairage</h3>
-      <p>
-        Projecteurs, couleurs, ambiances
-        et programmation lumineuse.
-      </p>
+    <section class="section" id="equipe">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">01 / L'ÉQUIPE</p>
+            <h2>Trois métiers.<br><span>Une même énergie.</span></h2>
+          </div>
+          <p class="section-intro">
+            Derrière chaque moment fort, des élèves curieux et passionnés
+ unissent leurs talents pour que tout soit parfaitement en place.
+          </p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="card-top"><span class="service-icon" aria-hidden="true">〰</span><span class="card-number">01 — AUDIO</span></div>
+            <h3>Le son</h3>
+            <p>Micros, instruments, consoles et mixage : chaque détail compte pour faire vibrer la salle.</p>
+          </article>
+          <article class="service-card">
+            <div class="card-top"><span class="service-icon" aria-hidden="true">✳</span><span class="card-number">02 — LUMIÈRE</span></div>
+            <h3>L'éclairage</h3>
+            <p>Couleurs, ambiances et projecteurs donnent à chaque scène son caractère unique.</p>
+          </article>
+          <article class="service-card">
+            <div class="card-top"><span class="service-icon" aria-hidden="true">▤</span><span class="card-number">03 — SCÈNE</span></div>
+            <h3>Les coulisses</h3>
+            <p>Installation, préparation et coordination : on veille à ce que le spectacle roule.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects-section" id="projets">
+      <div class="section-inner">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">02 / SUR LE TERRAIN</p>
+            <h2>Chaque événement<br><span>a son moment.</span></h2>
+          </div>
+          <p class="section-intro">
+            On passe de la préparation au direct, ensemble et avec attention.
+            Voici les coulisses où notre équipe met ses talents en action.
+          </p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="project-meta">Quand le rideau se lève</span>
+            <h3>Spectacles scolaires</h3>
+            <p>Sonoriser les artistes, éclairer la scène et soutenir chaque représentation.</p>
+          </article>
+          <article class="project-card">
+            <div class="project-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="project-meta">Toute l'école en action</span>
+            <h3>Événements</h3>
+            <p>Préparer le matériel technique pour les activités et les rassemblements de l'école.</p>
+          </article>
+          <article class="project-card">
+            <div class="project-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="project-meta">Imaginer autrement</span>
+            <h3>Projets spéciaux</h3>
+            <p>Créer et réaliser des idées originales avec les élèves et les responsables.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="formation">
+      <div class="section-inner">
+        <div class="training-panel">
+          <div class="training-copy">
+            <p class="section-kicker">03 / APPRENDRE ENSEMBLE</p>
+            <h2>La technique,<br><span>ça s'apprend.</span></h2>
+            <p>
+              Pas besoin de tout connaître pour commencer. Chaque événement
+              est une occasion de découvrir, pratiquer et prendre confiance,
+              toujours avec l'équipe.
+            </p>
+          </div>
+          <div class="training-list">
+            <article class="training-step">
+              <span class="step-number">01</span>
+              <div><h3>Découvrir le matériel</h3><p>Comprendre les micros, les consoles, les projecteurs et leurs rôles.</p></div>
+            </article>
+            <article class="training-step">
+              <span class="step-number">02</span>
+              <div><h3>Pratiquer en équipe</h3><p>Installer, tester et préparer la scène avec les autres techniciens.</p></div>
+            </article>
+            <article class="training-step">
+              <span class="step-number">03</span>
+              <div><h3>Vivre le spectacle</h3><p>Participer aux coulisses et apprendre à réagir pendant un événement.</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-section" aria-label="L'esprit de l'équipe">
+      <div class="section-inner">
+        <div class="quote-card">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <blockquote>
+            Un spectacle réussi,<br>c'est <span>tout le monde</span><br>qui travaille ensemble.
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="section-inner">
+        <div class="contact-card">
+          <div class="contact-copy">
+            <p class="section-kicker">04 / ON SE RETROUVE EN COULISSES ?</p>
+            <h2>La prochaine scène<br>commence <span>avec toi.</span></h2>
+            <p>
+              Une question sur l'équipe ou un événement à préparer ?
+              Adresse-toi aux responsables de l'École secondaire Veilleux.
+            </p>
+          </div>
+          <div class="contact-action">
+            <a class="button" href="https://www.google.com/search?q=%C3%89cole+secondaire+Veilleux" target="_blank" rel="noopener noreferrer">
+              Trouver l'école <span class="button-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">ESV ✦ ÉQUIPE TECHNIQUE</span>
+      <p class="footer-note">Son · Éclairage · Scène<br>© <span id="annee"></span> École secondaire Veilleux</p>
     </div>
+  </footer>
 
-    <div class="card">
-      <div class="icon">▤</div>
-      <h3>Technique de scène</h3>
-      <p>
-        Installation, organisation et coordination
-        des spectacles.
-      </p>
-    </div>
-
-  </div>
-</section>
-
-<section id="projets">
-  <div class="section-label">02 / NOS RÉALISATIONS</div>
-
-  <h2>Nos projets</h2>
-
-  <p class="description">
-    Chaque événement est une nouvelle occasion
-    de travailler ensemble et de développer
-    nos compétences techniques.
-  </p>
-
-  <div class="project">
-    <h3>Spectacles scolaires</h3>
-    <p>
-      Installation du matériel, sonorisation des artistes
-      et création d'ambiances lumineuses.
-    </p>
-  </div>
-
-  <div class="project">
-    <h3>Activités spéciales</h3>
-    <p>
-      Préparation technique de jeux, événements
-      et activités thématiques.
-    </p>
-  </div>
-
-  <div class="project">
-    <h3>Formation des techniciens</h3>
-    <p>
-      Découverte des équipements et pratique
-      des installations de scène.
-    </p>
-  </div>
-</section>
-
-<section id="formation">
-  <div class="section-label">03 / APPRENDRE</div>
-
-  <h2>La technique,<br>ça s'apprend.</h2>
-
-  <p class="description">
-    Notre équipe développe ses connaissances
-    en sonorisation, éclairage et organisation
-    technique, tout en travaillant en équipe.
-  </p>
-
-  <div class="cards">
-
-    <div class="card">
-      <h3>Son</h3>
-      <p>
-        Comprendre les micros, les câbles,
-        les consoles et le soundcheck.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Lumière</h3>
-      <p>
-        Découvrir les projecteurs,
-        les couleurs et les effets.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>Sécurité</h3>
-      <p>
-        Installer le matériel correctement
-        et respecter les consignes.
-      </p>
-    </div>
-
-  </div>
-</section>
-
-<section class="quote">
-  <div class="section-label">NOTRE ESPRIT</div>
-
-  <h2>
-    Un spectacle réussi,<br>
-    c'est <span>tout le monde</span><br>
-    qui travaille ensemble.
-  </h2>
-</section>
-
-<section id="contact">
-  <div class="section-label">04 / CONTACT</div>
-
-  <h2>On se retrouve<br>en coulisses ?</h2>
-
-  <p class="description">
-    Pour une question ou un projet,
-    communique avec l'équipe technique
-    par l'intermédiaire de l'école.
-  </p>
-
-  <div class="contact-box">
-    <h3>Équipe technique de scène</h3>
-    <p>École secondaire Veilleux</p>
-
-    <a class="button"
-       href="https://www.google.com/search?q=%C3%89cole+secondaire+Veilleux"
-       target="_blank">
-       Trouver l'école →
-    </a>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <strong>ESV ✦ ÉQUIPE TECHNIQUE</strong>
-  <p>Son · Éclairage · Scène</p>
-  <p>© <span id="annee"></span> — Derrière le spectacle.</p>
-</footer>
-
-<script>
-document.getElementById("annee").textContent =
-  new Date().getFullYear();
-</script>
-
+  <script>
+    document.getElementById("annee").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
