@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Équipe technique ESV</title>
+
+<style>
+:root {
+  --fond: #080b12;
+  --surface: #121a27;
+  --vert: #d5ff43;
+  --cyan: #61e6dc;
+  --texte: #f4f6fa;
+  --gris: #a2adbd;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--fond);
+  color: var(--texte);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  background: #101722;
+  padding: 20px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #303b4b;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--vert);
+}
+
+.logo small {
+  display: block;
+  color: var(--gris);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--vert);
+}
+
+.hero {
+  min-height: 80vh;
+  padding: 100px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 80% 30%,
+    #26384c 0%, transparent 40%);
+}
+
+.hero p {
+  color: var(--vert);
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(40px, 7vw, 85px);
+  line-height: 1.1;
+  max-width: 900px;
+}
+
+h1 span {
+  color: var(--vert);
+}
+
+.hero-description {
+  color: var(--gris);
+  max-width: 600px;
+  margin-top: 25px;
+  font-size: 18px;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 15px 25px;
+  background: var(--vert);
+  color: #10140a;
+  font-weight: bold;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.button:hover {
+  background: white;
+}
+
+section {
+  padding: 90px 8%;
+  border-top: 1px solid #263140;
+}
+
+.section-label {
+  color: var(--vert);
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-size: clamp(30px, 5vw, 55px);
+  margin-bottom: 25px;
+}
+
+.description {
+  color: var(--gris);
+  max-width: 700px;
+  margin-bottom: 35px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid #303b4b;
+  padding: 30px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--vert);
+}
+
+.card .icon {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: var(--gris);
+  font-size: 14px;
+}
+
+.project {
+  background: var(--surface);
+  padding: 25px;
+  margin-bottom: 15px;
+  border-left: 3px solid var(--cyan);
+}
+
+.project h3 {
+  color: var(--cyan);
+  margin-bottom: 8px;
+}
+
+.project p {
+  color: var(--gris);
+}
+
+.quote {
+  text-align: center;
+  background: #101722;
+}
+
+.quote h2 {
+  font-size: clamp(25px, 5vw, 50px);
+}
+
+.quote span {
+  color: var(--vert);
+}
+
+.contact-box {
+  background: var(--surface);
+  border: 1px solid #303b4b;
+  padding: 35px;
+  max-width: 650px;
+}
+
+footer {
+  padding: 30px 8%;
+  text-align: center;
+  color: var(--gris);
+  font-size: 12px;
+  border-top: 1px solid #263140;
+}
+
+footer strong {
+  color: var(--vert);
+}
+
+@media (max-width: 750px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 75px 6%;
+  }
+
+  section {
+    padding: 65px 6%;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    ESV ✦
+    <small>ÉQUIPE TECHNIQUE DE SCÈNE</small>
+  </div>
+
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#equipe">L'équipe</a>
+    <a href="#projets">Projets</a>
+    <a href="#formation">Formation</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="accueil">
+  <p>◆ DANS LES COULISSES DE L'ESV</p>
+
+  <h1>
+    La scène se voit.<br>
+    <span>La technique se ressent.</span>
+  </h1>
+
+  <div class="hero-description">
+    Derrière chaque spectacle, une équipe fait vibrer
+    le son, la lumière et toute la scène.
+  </div>
+
+  <a class="button" href="#equipe">
+    Découvrir notre équipe →
+  </a>
+</section>
+
+<section id="equipe">
+  <div class="section-label">01 / QUI SOMMES-NOUS ?</div>
+
+  <h2>Une équipe.<br>Une passion.</h2>
+
+  <p class="description">
+    Nous sommes l'équipe technique de scène de l'École
+    secondaire Veilleux. Nous préparons les installations,
+    réglons les équipements et accompagnons les artistes
+    pour faire vivre des spectacles mémorables.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="icon">〰</div>
+      <h3>Sonorisation</h3>
+      <p>
+        Micros, consoles, câbles, amplificateurs
+        et mixage audio.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">✳</div>
+      <h3>Éclairage</h3>
+      <p>
+        Projecteurs, couleurs, ambiances
+        et programmation lumineuse.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">▤</div>
+      <h3>Technique de scène</h3>
+      <p>
+        Installation, organisation et coordination
+        des spectacles.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section id="projets">
+  <div class="section-label">02 / NOS RÉALISATIONS</div>
+
+  <h2>Nos projets</h2>
+
+  <p class="description">
+    Chaque événement est une nouvelle occasion
+    de travailler ensemble et de développer
+    nos compétences techniques.
+  </p>
+
+  <div class="project">
+    <h3>Spectacles scolaires</h3>
+    <p>
+      Installation du matériel, sonorisation des artistes
+      et création d'ambiances lumineuses.
+    </p>
+  </div>
+
+  <div class="project">
+    <h3>Activités spéciales</h3>
+    <p>
+      Préparation technique de jeux, événements
+      et activités thématiques.
+    </p>
+  </div>
+
+  <div class="project">
+    <h3>Formation des techniciens</h3>
+    <p>
+      Découverte des équipements et pratique
+      des installations de scène.
+    </p>
+  </div>
+</section>
+
+<section id="formation">
+  <div class="section-label">03 / APPRENDRE</div>
+
+  <h2>La technique,<br>ça s'apprend.</h2>
+
+  <p class="description">
+    Notre équipe développe ses connaissances
+    en sonorisation, éclairage et organisation
+    technique, tout en travaillant en équipe.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Son</h3>
+      <p>
+        Comprendre les micros, les câbles,
+        les consoles et le soundcheck.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Lumière</h3>
+      <p>
+        Découvrir les projecteurs,
+        les couleurs et les effets.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Sécurité</h3>
+      <p>
+        Installer le matériel correctement
+        et respecter les consignes.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="quote">
+  <div class="section-label">NOTRE ESPRIT</div>
+
+  <h2>
+    Un spectacle réussi,<br>
+    c'est <span>tout le monde</span><br>
+    qui travaille ensemble.
+  </h2>
+</section>
+
+<section id="contact">
+  <div class="section-label">04 / CONTACT</div>
+
+  <h2>On se retrouve<br>en coulisses ?</h2>
+
+  <p class="description">
+    Pour une question ou un projet,
+    communique avec l'équipe technique
+    par l'intermédiaire de l'école.
+  </p>
+
+  <div class="contact-box">
+    <h3>Équipe technique de scène</h3>
+    <p>École secondaire Veilleux</p>
+
+    <a class="button"
+       href="https://www.google.com/search?q=%C3%89cole+secondaire+Veilleux"
+       target="_blank">
+       Trouver l'école →
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>ESV ✦ ÉQUIPE TECHNIQUE</strong>
+  <p>Son · Éclairage · Scène</p>
+  <p>© <span id="annee"></span> — Derrière le spectacle.</p>
+</footer>
+
+<script>
+document.getElementById("annee").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
